@@ -235,6 +235,8 @@
   .dl-mirror { margin-top: 4px; color: var(--text-3); font-size: 14px; }
   .dl-mirror a { color: var(--text-2); }
   .dl-box .btn { margin-top: 30px; padding: 16px 28px; font-size: 17px; }
+  .dl-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .dl-buttons .btn { margin-top: 0; }
   .dl-ext { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--text-3); font-size: 15px; }
   .dl-ext span { flex-basis: 100%; }
   .dl-box .dl-ext .btn { margin-top: 0; padding: 10px 18px; font-size: 15px; }
@@ -246,6 +248,7 @@
     background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 14px;
   }
   .steps strong { color: var(--text); font-weight: 600; }
+  .steps a { color: var(--text); }
 
   footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--text-3); font-size: 14.5px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
@@ -607,9 +610,14 @@
         <div>
           <h2>Завантажте Hmarka</h2>
           <p>Безкоштовно. Для Windows 10 (версія 2004 і новіші) та Windows 11.</p>
-          <a class="btn btn-primary" id="dl" href="https://github.com/PixelRedFox/hmarka-releases/releases/latest/download/Hmarka-x64-Setup.exe">
-            <i class="ph ph-windows-logo"></i>Завантажити для Windows
-          </a>
+          <div class="dl-buttons">
+            <a class="btn btn-primary" id="dl" href="https://github.com/PixelRedFox/hmarka-releases/releases/latest/download/Hmarka-x64-Setup.exe">
+              <i class="ph ph-windows-logo"></i>Завантажити для Windows
+            </a>
+            <a class="btn btn-ghost" href="https://apps.microsoft.com/detail/9MZSV13VHV3V" target="_blank" rel="noopener">
+              <i class="ph ph-storefront"></i>Microsoft Store
+            </a>
+          </div>
           <div class="dl-meta" id="dl-meta" aria-live="polite"></div>
           <div class="dl-mirror">Не завантажується? <a href="https://updates.hmarka.app/Hmarka-x64-Setup.exe">Запасне посилання</a></div>
           <div class="dl-ext">
@@ -622,6 +630,7 @@
           <li><span>Запустіть <strong>Hmarka-x64-Setup.exe</strong>. Права адміністратора не потрібні.</span></li>
           <li><span>Якщо Windows покаже «Windows захистив ваш ПК», натисніть <strong>Докладніше</strong>, потім <strong>Виконати все одно</strong>. Так буває з новими програмами без платного сертифіката.</span></li>
           <li><span>Якщо на ПК немає .NET 8, інсталятор докачає його сам. Острів з'явиться вгорі екрана й запускатиметься разом з Windows.</span></li>
+          <li><span>Або встановіть з <a href="https://apps.microsoft.com/detail/9MZSV13VHV3V" target="_blank" rel="noopener"><strong>Microsoft Store</strong></a>: без попередження Windows, а оновлення приходять через Store.</span></li>
         </ol>
       </div>
     </div>

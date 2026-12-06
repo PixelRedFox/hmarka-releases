@@ -7,10 +7,45 @@
 <meta name="description" content="Острівець угорі екрана Windows: музика, таймери, календар, погода, буфер обміну, ШІ-чат і Claude Code в одному місці.">
 <meta property="og:title" content="Hmarka: Dynamic Island для Windows">
 <meta property="og:description" content="Музика, таймери, календар, ШІ-чат і сповіщення в одному острові вгорі екрана.">
-<meta property="og:image" content="screenshots/home.png">
+<link rel="canonical" href="https://hmarka.app/">
+<meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f3f1" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hmarka">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://hmarka.app/">
+<meta property="og:image" content="https://hmarka.app/screenshots/home.png">
+<meta property="og:image:width" content="1480">
+<meta property="og:image:height" content="807">
+<meta property="og:image:alt" content="Розгорнутий острів Hmarka вгорі екрана Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://api.github.com" crossorigin>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": "https://hmarka.app/#website", "name": "Hmarka", "url": "https://hmarka.app/", "inLanguage": "uk" },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Hmarka",
+      "alternateName": ["Islet", "Dynamic Island для Windows"],
+      "description": "Острівець угорі екрана Windows: музика з караоке, дзвінки й коди з телефона, запис екрана, календар, погода, буфер обміну, коди 2FA, ШІ-чат і Claude Code.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10 (2004+), Windows 11",
+      "url": "https://hmarka.app/",
+      "downloadUrl": "https://github.com/PixelRedFox/hmarka-releases/releases/latest/download/Hmarka-x64-Setup.exe",
+      "installUrl": "https://apps.microsoft.com/detail/9MZSV13VHV3V",
+      "image": "https://hmarka.app/icon.png",
+      "screenshot": "https://hmarka.app/screenshots/home.png",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UAH" }
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --bg: #0c0c0e;
@@ -65,7 +100,7 @@
   a { color: inherit; }
   img { display: block; max-width: 100%; height: auto; }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 104px 0; }
+  section { padding: clamp(56px, 6vw, 72px) 0; }
 
   /* ---------- buttons ---------- */
   .btn {
@@ -77,7 +112,7 @@
   }
   .btn:active { transform: scale(.98); }
   .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 30px -12px var(--accent); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -14px var(--accent); }
+  @media (hover: hover) and (pointer: fine) { .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -14px var(--accent); } }
   .btn-ghost { background: var(--surface-2); color: var(--text); }
   .btn-ghost:hover { background: color-mix(in srgb, var(--surface-2) 80%, var(--text) 8%); }
   .btn i { font-size: 20px; }
@@ -85,7 +120,7 @@
   /* ---------- nav ---------- */
   header {
     position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    background: color-mix(in srgb, var(--bg) 62%, transparent);
     backdrop-filter: blur(16px) saturate(160%);
     -webkit-backdrop-filter: blur(16px) saturate(160%);
     border-bottom: 1px solid var(--line);
@@ -99,12 +134,41 @@
   nav .btn { padding: 10px 18px; font-size: 15px; }
 
   /* ---------- hero ---------- */
-  .hero { padding: 72px 0 96px; }
+  .hero { padding: 64px 0 72px; }
+  .hero-glow {
+    /* behind the bar and the hero, fading out before the next section */
+    position: absolute; top: 0; left: 0; right: 0; height: min(1000px, 120vh); overflow: hidden; z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+            mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  .hero-glow span {
+    position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
+    filter: blur(90px); opacity: .32; will-change: transform;
+  }
+  .hero-glow span:nth-child(1) { background: #7b5cff; left: -18vmax; top: -30vmax; }
+  .hero-glow span:nth-child(2) { background: #ff8a5c; right: -20vmax; top: -24vmax; }
+  .hero-glow span:nth-child(3) { background: #e0559b; left: 25%; top: -10vmax; width: 40vmax; height: 40vmax; opacity: .22; }
+  @media (prefers-color-scheme: light) { .hero-glow span { opacity: .2; } .hero-glow span:nth-child(3) { opacity: .14; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-glow span:nth-child(1) { animation: drift-a 22s ease-in-out infinite alternate; }
+    .hero-glow span:nth-child(2) { animation: drift-b 26s ease-in-out infinite alternate; }
+    .hero-glow span:nth-child(3) { animation: drift-c 18s ease-in-out infinite alternate; }
+    @keyframes drift-a { to { transform: translate(22vw, 8vh) scale(1.15); } }
+    @keyframes drift-b { to { transform: translate(-24vw, 10vh) scale(.9); } }
+    @keyframes drift-c { from { transform: translate(-15vw, 0); } to { transform: translate(20vw, 6vh) scale(1.2); } }
+  }
   .hero-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
   .hero h1 { font-size: clamp(40px, 5.4vw, 66px); }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero p { font-size: 19px; margin-top: 22px; max-width: 34ch; }
-  .hero p.renamed { font-size: 15px; margin-top: 14px; color: var(--text-3); }
+  /* the text sits on the moving colour: brighter than body text, with a soft dark halo */
+  .hero p, .hero-meta { color: color-mix(in srgb, var(--text) 90%, transparent); text-shadow: 0 1px 14px rgb(0 0 0 / .55); }
+  .hero p.renamed { color: color-mix(in srgb, var(--text) 72%, transparent); }
+  @media (prefers-color-scheme: light) {
+    .hero p, .hero-meta { color: var(--text-2); text-shadow: 0 1px 14px rgb(255 255 255 / .7); }
+    .hero p.renamed { color: var(--text-3); }
+  }
+  .hero p.renamed { font-size: 15px; margin-top: 14px; }
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
   .shot {
     border-radius: var(--radius); overflow: hidden;
@@ -117,51 +181,39 @@
   .pills-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; }
   .pills-grid h2, .split h2, .stack h2, .download h2 { font-size: clamp(32px, 3.6vw, 46px); }
   .pills-grid p { margin-top: 18px; }
-  .pill-list { display: grid; gap: 14px; }
-  .pill-list img { border-radius: 14px; border: 1px solid var(--line); }
-  .pill-list img:nth-child(2n) { width: 92%; margin-left: 8%; }
+  .now-list { display: grid; gap: 18px; margin: 0; }
+  .now-item { margin: 0; }
+  /* the shot is the whole screen width: zoom in on the island in its middle */
+  .now-item .zoom { overflow: hidden; border-radius: 14px; border: 1px solid var(--line); }
+  .now-item .zoom img { width: 150%; max-width: none; margin-left: -25%; }
+  .now-item .zoom.card img { width: 112%; margin-left: -6%; }
+  .now-item figcaption { margin-top: 8px; display: flex; gap: 8px; align-items: baseline; color: var(--text-2); font-size: 15px; }
+  .now-item figcaption i { color: var(--accent); font-size: 17px; position: relative; top: 2px; }
 
-  /* ---------- bento ---------- */
-  .bento-head { max-width: 640px; margin-bottom: 44px; }
+  /* ---------- features ---------- */
+  .bento-head { max-width: 640px; margin-bottom: 40px; }
+  .bento-head h2 { font-size: clamp(32px, 3.6vw, 46px); }
   .bento-head p { margin-top: 16px; }
-  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .cell {
     position: relative; overflow: hidden;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
     display: flex; flex-direction: column;
   }
-  .cell-text { padding: 24px 26px 20px; }
-  .cell h3 { font-size: 21px; display: flex; align-items: center; gap: 10px; }
-  .cell h3 i { color: var(--accent); font-size: 22px; }
-  .cell p { font-size: 15.5px; margin-top: 8px; }
-  .cell .crop { margin-top: auto; aspect-ratio: 4 / 3; overflow: hidden; }
-  .cell .crop img { width: 230%; max-width: none; transform: translate(-2.5%, 0); }
-  .cell.wide .crop { aspect-ratio: auto; padding: 0 0 0 26px; }
-  .cell.wide .crop img { width: 100%; transform: none; border-radius: 14px 0 0 0; }
-  .c-chat { grid-column: span 4; }
-  .c-cal { grid-column: span 2; }
-  .c-weather, .c-track, .c-clip { grid-column: span 2; }
-  .c-alert { grid-column: span 6; display: grid; grid-template-columns: 1fr 1.4fr; align-items: center;
-    background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%), var(--surface); }
-  .c-alert .alert-img { padding: 26px 26px 26px 0; }
-  .c-alert .alert-img img { border-radius: 14px; }
-  .c-karaoke { grid-column: span 4; }
-  .c-rec, .c-voice, .c-notes, .c-idle { grid-column: span 2; }
-  .cell .crop.right img { transform: translate(-41%, 0); }
-  /* the pill sits in the middle of a wide shot: zoom in on it */
-  .cell .pill-img { margin: auto 22px 26px; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); }
-  .cell .pill-img img { width: 250%; max-width: none; margin-left: -75%; }
-  .c-row { grid-column: span 6; display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; }
-  .c-row .row-img { padding: 26px 26px 26px 0; }
-  .c-row .row-img img { border-radius: 14px; }
-  .c-codes { grid-column: span 4; }
-  .c-editor { grid-column: span 2; }
-  .c-editor .shot-img { margin: auto 22px 26px; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); }
-  .c-editor .shot-img img { width: 100%; }
-  .c-alert .alert-img img + img { margin-top: 12px; }
-  .c-pets { grid-column: span 6; display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; }
-  .c-pets .pets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 26px 26px 26px 0; }
-  .c-pets .pill-img { margin: 0; }
+  .cell-text { padding: 22px 24px 18px; }
+  .cell h3 { font-size: 19px; display: flex; align-items: center; gap: 10px; }
+  .cell h3 i { color: var(--accent); font-size: 21px; }
+  .cell p { font-size: 15px; margin-top: 8px; }
+  /* the left part of the open island, cut at the card's corner */
+  .cell .crop { margin: auto 0 0 24px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px 0 0 0; }
+  .cell .crop img { width: 172%; max-width: none; margin-left: -6.5%; }
+  .cell .crop.window { margin: auto 24px 24px; aspect-ratio: auto; border-radius: 12px; }
+  .cell .crop.window img { width: 100%; }
+  .more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 32px; margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line); }
+  .more h3 { font-size: 16.5px; display: flex; align-items: center; gap: 9px; letter-spacing: -0.01em; }
+  .more h3 i { color: var(--accent); font-size: 20px; }
+  .more p { font-size: 14.5px; margin-top: 6px; }
+  .more kbd { font-family: inherit; font-size: 13px; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--text); white-space: nowrap; }
 
   /* ---------- phone ---------- */
   .phone-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: center; }
@@ -217,11 +269,11 @@
     display: block; padding: 16px; border-radius: 20px; background: #fff;
     box-shadow: var(--shadow); transition: transform .25s cubic-bezier(.16,1,.3,1);
   }
-  .qr:hover { transform: translateY(-3px) scale(1.02); }
+  @media (hover: hover) and (pointer: fine) { .qr:hover { transform: translateY(-3px) scale(1.02); } }
   .qr img { width: 200px; height: 200px; image-rendering: pixelated; }
 
   /* ---------- download ---------- */
-  .download { padding-bottom: 120px; }
+  .download { padding-bottom: 96px; }
   .dl-box {
     border-radius: 28px; padding: 64px;
     background:
@@ -257,35 +309,86 @@
   footer .right { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px 24px; }
   footer .right a { white-space: nowrap; }
 
+
+  html { scroll-padding-top: 84px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .btn:focus-visible, .qr:focus-visible { border-radius: 999px; }
+  .qr:focus-visible { border-radius: 20px; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* ---------- the live island in the hero ---------- */
+  .live-pill {
+    --ease-island: cubic-bezier(0.32, 0.72, 0, 1);
+    display: inline-flex; align-items: center; height: 42px; margin-bottom: 26px;
+    padding: 0 18px 0 14px; border-radius: 999px; background: #000; color: #f3f1ec;
+    box-shadow: 0 12px 30px -14px rgb(0 0 0 / .8), inset 0 0 0 1px rgb(255 255 255 / .07);
+    overflow: hidden; white-space: nowrap; font-size: 15px; font-weight: 600;
+    transition: width .5s var(--ease-island);
+  }
+  .lp-inner { display: inline-flex; align-items: center; gap: 10px; transition: opacity .18s ease, filter .18s ease; }
+  .lp-inner.swap { opacity: 0; filter: blur(2px); }
+  .lp-inner i { font-size: 20px; color: #ffb35c; }
+  .lp-inner small { font-weight: 400; color: #a8a6a1; font-size: 14px; }
+  .lp-eq { display: inline-flex; gap: 2px; align-items: end; height: 14px; margin-left: 4px; }
+  .lp-eq b { width: 3px; border-radius: 2px; background: #ffb35c; height: 40%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-eq b { animation: eq 1s ease-in-out infinite alternate; }
+    .lp-eq b:nth-child(2) { animation-delay: -.4s; } .lp-eq b:nth-child(3) { animation-delay: -.7s; }
+    @keyframes eq { to { height: 100%; } }
+  }
+  .hero-meta { margin-top: 18px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .hero-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+  .hero-meta i { color: var(--accent); font-size: 17px; }
+  .hero-meta [hidden] { display: none; }
+  .hero p.renamed { margin-top: 22px; }
+
+  /* ---------- faq ---------- */
+  .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; align-items: start; }
+  .faq h2 { font-size: clamp(32px, 3.6vw, 46px); }
+  .faq-list { display: grid; gap: 10px; }
+  .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 22px; }
+  .faq summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--text-3); font-size: 22px; line-height: 1; transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding-bottom: 20px; font-size: 15.5px; }
+  .faq details a, .faq-intro a { color: var(--text); }
+
   /* ---------- motion: reveal on scroll (content stays visible without JS) ---------- */
   @media (prefers-reduced-motion: no-preference) {
     .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0s); }
     .js .reveal.in { opacity: 1; transform: none; }
     .hero-shot { animation: float-in 1.1s cubic-bezier(.16,1,.3,1) both .15s; }
     @keyframes float-in { from { opacity: 0; transform: translateY(40px) rotate(-3deg); } to { opacity: 1; transform: rotate(var(--tilt)); } }
-    .cell { transition: transform .4s cubic-bezier(.16,1,.3,1), border-color .3s; }
-    .cell:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+    .cell { transition: border-color .3s; }
+    @media (hover: hover) { .cell:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); } }
   }
+
+  @media (min-width: 901px) and (max-width: 1100px) { .bento { grid-template-columns: 1fr 1fr; } .more { grid-template-columns: repeat(3, 1fr); } }
 
   /* ---------- mobile ---------- */
   @media (max-width: 900px) {
-    section { padding: 72px 0; }
+    section { padding: 44px 0; }
+    .download { padding-bottom: 56px; }
+    .hero-glow span { width: 80vmax; height: 80vmax; opacity: .24; }
+    .pills-grid, .split, .phone-grid { gap: 32px; }
     .wrap { padding: 0 16px; }
     .nav-links { display: none; }
     nav .btn { margin-left: auto; }
     nav .btn .long { display: none; }
-    .hero { padding: 40px 0 64px; }
-    .hero-grid, .pills-grid, .split, .dl-box, .c-alert, .c-row, .c-pets, .phone-grid, .support-box { grid-template-columns: 1fr; }
-    .c-pets .pets { padding: 0 20px 20px; }
+    .hero { padding: 32px 0 48px; }
+    .faq { grid-template-columns: 1fr; gap: 28px; }
+    .hero-grid, .pills-grid, .split, .dl-box, .phone-grid, .support-box { grid-template-columns: 1fr; }
+    .more { grid-template-columns: 1fr 1fr; gap: 26px 22px; }
     .support-box { padding: 36px 22px; }
-    .c-row .row-img { padding: 0 20px 20px; }
     .phone-shots img:nth-child(2) { width: 100%; margin-left: 0; }
     .hero-grid { gap: 40px; }
     .hero-shot { --tilt: 0deg; }
     .pill-list img:nth-child(2n) { width: 100%; margin-left: 0; }
     .bento { grid-template-columns: 1fr; }
-    .bento > .cell { grid-column: auto; }
-    .c-alert .alert-img { padding: 0 20px 20px; }
+    .now-item .zoom img { width: 160%; margin-left: -30%; }
+    .now-item .zoom.card img { width: 124%; margin-left: -12%; }
     .cmd-grid { grid-template-columns: 1fr; }
     .split .shots { order: 2; }
     .facts { grid-template-columns: 1fr 1fr; gap: 28px; }
@@ -293,14 +396,16 @@
     footer .right { margin-left: 0; width: 100%; gap: 12px 22px; }
   }
   @media (max-width: 520px) {
-    .facts { grid-template-columns: 1fr; }
+    .facts, .more { grid-template-columns: 1fr; }
     .btn { white-space: normal; }
   }
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
+<div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
 
+<a class="skip" href="#main">Перейти до змісту</a>
 <header>
   <nav class="wrap" aria-label="Головне меню">
     <a class="brand" href="#"><img src="icon.png" alt="" width="30" height="30">Hmarka</a>
@@ -310,24 +415,30 @@
       <a href="#command">Командний рядок</a>
       <a href="#claude">Claude Code</a>
     </div>
-    <a class="btn btn-primary" href="#download"><i class="ph ph-windows-logo"></i><span>Завантажити<span class="long"> для Windows</span></span></a>
+    <a class="btn btn-primary" href="#download"><i class="ph ph-windows-logo" aria-hidden="true"></i><span>Завантажити<span class="long"> для Windows</span></span></a>
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
+        <div class="live-pill" id="live-pill" aria-hidden="true"><span class="lp-inner" id="lp-inner"><i class="ph ph-music-notes" aria-hidden="true"></i>Тиха гавань <small>Обрій</small><span class="lp-eq"><b></b><b></b><b></b></span></span></div>
         <h1>Dynamic Island <em>для Windows</em></h1>
         <p>Музика з караоке, дзвінки й коди з телефона, запис екрана, календар, погода й ШІ-чат у маленькому острові вгорі екрана. Наведіть мишку, і він розкриється.</p>
-        <p class="renamed">Раніше називався Islet. Якщо він у вас стоїть, наступне оновлення запропонує перейти на Hmarka, а нотатки, буфер, коди й налаштування переїдуть самі.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#download"><i class="ph ph-windows-logo"></i>Завантажити для Windows</a>
+          <a class="btn btn-primary" href="#download"><i class="ph ph-windows-logo" aria-hidden="true"></i>Завантажити для Windows</a>
           <a class="btn btn-ghost" href="#features">Що він вміє</a>
         </div>
+        <div class="hero-meta">
+          <span><i class="ph ph-check-circle" aria-hidden="true"></i>Безкоштовно, без реклами й акаунтів</span>
+          <span><i class="ph ph-windows-logo" aria-hidden="true"></i>Windows 10 і 11</span>
+          <span id="hero-count" hidden><i class="ph ph-download-simple" aria-hidden="true"></i><span></span></span>
+        </div>
+        <p class="renamed">Раніше називався Islet. Якщо він у вас стоїть, наступне оновлення запропонує перейти на Hmarka, а нотатки, буфер, коди й налаштування переїдуть самі.</p>
       </div>
       <div class="shot hero-shot">
-        <img src="screenshots/home.png" width="1480" height="807" alt="Розгорнутий острів Hmarka: плеєр з обкладинкою, заряд телефона й ноутбука, керування Wi-Fi, Bluetooth і темою, гучність та інструменти екрана">
+        <img src="screenshots/home.png" width="1480" height="807" fetchpriority="high" alt="Розгорнутий острів Hmarka: плеєр з обкладинкою, заряд телефона й ноутбука, керування Wi-Fi, Bluetooth і темою, гучність та інструменти екрана">
       </div>
     </div>
   </section>
@@ -336,14 +447,29 @@
     <div class="wrap pills-grid">
       <div class="reveal">
         <h2>Найважливіше зараз, без зайвих вікон</h2>
-        <p>У спокої острів стає маленькою пігулкою: трек і рядок пісні, що звучить зараз, найближча нарада, таймер, час на задачу чи запис екрана. Нічого не відбувається? У ньому живе персонаж, який стежить за курсором і танцює під музику.</p>
+        <p>У спокої острів стає маленькою пігулкою з одним рядком: тим, що важить саме зараз. Термінове, як тривога чи дзвінок, розкриває його саме, а решту видно, щойно наведете мишку.</p>
       </div>
-      <div class="pill-list">
-        <img class="reveal" style="--d:.0s" src="screenshots/pill-music.png" width="1480" height="103" alt="Пігулка з обкладинкою треку та персонажем">
-        <img class="reveal" style="--d:.08s" src="screenshots/pill-lyrics.png" width="1480" height="103" alt="Пігулка з рядком пісні, який звучить зараз">
-        <img class="reveal" style="--d:.16s" src="screenshots/pill-meeting.png" width="1480" height="103" alt="Пігулка з найближчою нарадою">
-        <img class="reveal" style="--d:.24s" src="screenshots/pill-recording.png" width="1480" height="103" alt="Пігулка під час запису екрана з лічильником часу">
-        <img class="reveal" style="--d:.32s" src="screenshots/pill-timer.png" width="1480" height="103" alt="Пігулка з таймером">
+      <div class="now-list">
+        <figure class="now-item reveal" style="--d:0s">
+          <div class="zoom card"><img src="screenshots/alert-air.png" width="1480" height="219" alt="Картка повітряної тривоги в острові: загроза балістики, пройдіть в укриття" loading="lazy"></div>
+          <figcaption><i class="ph ph-warning" aria-hidden="true"></i><span>Повітряна тривога для вашого міста чи села, окремо про ракети й про дрони</span></figcaption>
+        </figure>
+        <figure class="now-item reveal" style="--d:.05s">
+          <div class="zoom card"><img src="screenshots/alert-call-ringing.png" width="1480" height="219" alt="Вхідний дзвінок в острові" loading="lazy"></div>
+          <figcaption><i class="ph ph-phone-incoming" aria-hidden="true"></i><span>Хто дзвонить вам на телефон</span></figcaption>
+        </figure>
+        <figure class="now-item reveal" style="--d:.1s">
+          <div class="zoom"><img src="screenshots/pill-meeting.png" width="1480" height="103" alt="Пігулка з нарадою через 12 хвилин" loading="lazy"></div>
+          <figcaption><i class="ph ph-calendar-blank" aria-hidden="true"></i><span>Скільки до наради, а за 5 хвилин кнопка Meet, Teams чи Zoom</span></figcaption>
+        </figure>
+        <figure class="now-item reveal" style="--d:.14s">
+          <div class="zoom"><img src="screenshots/pill-lyrics.png" width="1480" height="103" alt="Пігулка з рядком пісні, що звучить зараз" loading="lazy"></div>
+          <figcaption><i class="ph ph-music-notes" aria-hidden="true"></i><span>Рядок пісні, що звучить зараз</span></figcaption>
+        </figure>
+        <figure class="now-item reveal" style="--d:.18s">
+          <div class="zoom"><img src="screenshots/pill-timer.png" width="1480" height="103" alt="Пігулка з таймером 4:30" loading="lazy"></div>
+          <figcaption><i class="ph ph-timer" aria-hidden="true"></i><span>Скільки лишилось таймеру</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -351,130 +477,70 @@
   <section id="features">
     <div class="wrap">
       <div class="bento-head reveal">
-        <h2 style="font-size: clamp(32px, 3.6vw, 46px)">Усе під рукою, коли треба</h2>
+        <h2>Усе під рукою, коли треба</h2>
         <p>Розгорніть острів, і в ньому вкладки для щоденних дрібниць. Без браузера, без пошуку потрібної програми.</p>
       </div>
       <div class="bento">
-        <article class="cell wide c-chat reveal">
+        <article class="cell reveal">
           <div class="cell-text">
-            <h3><i class="ph ph-chat-circle-text"></i>ШІ-чат на власному ключі</h3>
-            <p>Claude, ChatGPT, Gemini, Groq або локальна модель. Додайте скріншот, PDF чи Word і питайте. Ключ зашифровано на вашому ПК.</p>
-          </div>
-          <div class="crop"><img src="screenshots/chat.png" width="1480" height="695" alt="Вкладка ШІ-чату з розмовою" loading="lazy"></div>
-        </article>
-        <article class="cell c-cal reveal" style="--d:.06s">
-          <div class="cell-text">
-            <h3><i class="ph ph-calendar-blank"></i>Календар</h3>
-            <p>Google та Outlook. За 5 хвилин до наради нагадає й дасть кнопку Meet, Teams чи Zoom.</p>
-          </div>
-          <div class="crop"><img src="screenshots/calendar.png" width="1480" height="695" alt="Вкладка календаря з подіями на тиждень" loading="lazy"></div>
-        </article>
-        <article class="cell wide c-karaoke reveal">
-          <div class="cell-text">
-            <h3><i class="ph ph-microphone-stage"></i>Караоке в плеєрі</h3>
-            <p>Spotify, YouTube в браузері чи будь-який плеєр: текст пісні прокручується в такт, рядок, що звучить, підсвічено.</p>
+            <h3><i class="ph ph-microphone-stage" aria-hidden="true"></i>Музика й караоке</h3>
+            <p>Spotify, YouTube в браузері чи будь-який плеєр. Текст пісні прокручується в такт, а пісню можна винести в окреме вікно поверх інших.</p>
           </div>
           <div class="crop"><img src="screenshots/karaoke.png" width="1480" height="807" alt="Плеєр на Головній з текстом пісні, що прокручується" loading="lazy"></div>
         </article>
-        <article class="cell c-rec reveal" style="--d:.06s">
+        <article class="cell reveal" style="--d:0.05s">
           <div class="cell-text">
-            <h3><i class="ph ph-video-camera"></i>Запис екрана</h3>
-            <p>Область чи весь екран у MP4, HEVC або WMV, зі звуком комп'ютера чи мікрофона. Клік по пігулці зупиняє запис, а сам острів у відео не потрапляє.</p>
+            <h3><i class="ph ph-chat-circle-text" aria-hidden="true"></i>ШІ-чат</h3>
+            <p>Claude, ChatGPT, Gemini, Groq чи локальна модель на вашому ключі, а ще Gemini й DeepSeek просто в острові. Додайте скріншот, PDF чи Word і питайте.</p>
           </div>
-          <div class="pill-img"><img src="screenshots/pill-recording.png" width="1480" height="103" alt="Пігулка під час запису екрана" loading="lazy"></div>
+          <div class="crop"><img src="screenshots/chat.png" width="1480" height="1215" alt="Вкладка ШІ-чату з розмовою про скріншот" loading="lazy"></div>
         </article>
-        <article class="cell c-weather reveal">
+        <article class="cell reveal" style="--d:0.1s">
           <div class="cell-text">
-            <h3><i class="ph ph-cloud-sun"></i>Погода</h3>
-            <p>Живе небо, прогноз на день і тиждень, попередження про дощ.</p>
+            <h3><i class="ph ph-translate" aria-hidden="true"></i>Перекладач</h3>
+            <p>Виділіть текст будь-де й натисніть <kbd>Ctrl+Alt+C</kbd>. Перекладає й текст зі скриншота, а «Замінити» ставить переклад на місце оригіналу.</p>
           </div>
-          <div class="crop"><img src="screenshots/weather.png" width="1480" height="695" alt="Вкладка погоди" loading="lazy"></div>
+          <div class="crop window"><img src="screenshots/translator.png" width="1500" height="620" alt="Вікно перекладача: англійський текст зліва, український переклад справа" loading="lazy"></div>
         </article>
-        <article class="cell c-track reveal" style="--d:.06s">
+        <article class="cell reveal">
           <div class="cell-text">
-            <h3><i class="ph ph-timer"></i>Облік часу</h3>
-            <p>Скільки годин пішло на роботу чи навчання. Звіт за тиждень і експорт у Excel.</p>
+            <h3><i class="ph ph-cloud-sun" aria-hidden="true"></i>Погода</h3>
+            <p>Погодинно й на тиждень, вітер, вологість, тиск, УФ-індекс, схід і захід сонця та ймовірність опадів.</p>
           </div>
-          <div class="crop"><img src="screenshots/tracker.png" width="1480" height="695" alt="Вкладка обліку часу" loading="lazy"></div>
+          <div class="crop"><img src="screenshots/weather.png" width="1480" height="835" alt="Вкладка погоди з прогнозом погодинно й віджетами" loading="lazy"></div>
         </article>
-        <article class="cell c-clip reveal" style="--d:.12s">
+        <article class="cell reveal" style="--d:0.05s">
           <div class="cell-text">
-            <h3><i class="ph ph-clipboard-text"></i>Буфер і полиця</h3>
-            <p>В одній вкладці: історія скопійованого з пошуком і полиця для файлів, які треба кудись перенести. Клік вставляє запис туди, де ви друкували.</p>
+            <h3><i class="ph ph-calendar-blank" aria-hidden="true"></i>Календар</h3>
+            <p>Google та Outlook. За 5 хвилин до наради нагадає й дасть кнопку Meet, Teams чи Zoom.</p>
           </div>
-          <div class="crop"><img src="screenshots/clipboard.png" width="1480" height="695" alt="Вкладка з історією буфера обміну зліва і полицею з файлами справа" loading="lazy"></div>
+          <div class="crop"><img src="screenshots/calendar.png" width="1480" height="695" alt="Вкладка календаря з подіями на кілька днів" loading="lazy"></div>
         </article>
-        <article class="cell c-notes reveal">
+        <article class="cell reveal" style="--d:0.1s">
           <div class="cell-text">
-            <h3><i class="ph ph-note-pencil"></i>Нотатки й таймери</h3>
-            <p>Нотатки з чеклістами, таймер і нагадування звичайними словами: «нагадай завтра о 9».</p>
+            <h3><i class="ph ph-shield-check" aria-hidden="true"></i>Коди 2FA</h3>
+            <p>Як Google Authenticator, з логотипами сервісів, і коди з нього переносяться одним QR. Клік вставляє код у поле входу.</p>
           </div>
-          <div class="crop right"><img src="screenshots/notes.png" width="1480" height="695" alt="Нотатка з чеклістом поруч із таймером" loading="lazy"></div>
+          <div class="crop"><img src="screenshots/codes.png" width="1480" height="695" alt="Вкладка Коди з шестизначними кодами GitHub, Google, Discord, Binance і Steam" loading="lazy"></div>
         </article>
-        <article class="cell c-voice reveal" style="--d:.06s">
-          <div class="cell-text">
-            <h3><i class="ph ph-waveform"></i>Голос у текст</h3>
-            <p>Ctrl+Shift+Space, скажіть, ще раз Ctrl+Shift+Space: текст з'явиться там, де курсор. Розпізнавання на вашому ПК або в хмарі.</p>
-          </div>
-          <div class="pill-img"><img src="screenshots/pill-dictation.png" width="1480" height="103" alt="Пігулка під час диктування" loading="lazy"></div>
-        </article>
-        <article class="cell c-idle reveal" style="--d:.12s">
-          <div class="cell-text">
-            <h3><i class="ph ph-sun-horizon"></i>Коли музика стихла</h3>
-            <p>На місці плеєра погода, нотатки, календар, буфер чи полиця. Що саме, вирішуєте ви.</p>
-          </div>
-          <div class="crop"><img src="screenshots/home-idle.png" width="1480" height="807" alt="Картка погоди на місці плеєра" loading="lazy"></div>
-        </article>
-        <article class="cell c-row reveal">
-          <div class="cell-text">
-            <h3><i class="ph ph-squares-four"></i>Ярлики й завантаження</h3>
-            <p>Унизу «Головної» — ваші програми, папки й файли: один клік відкриває їх. Поки щось завантажується з Chrome, Edge, Firefox чи Steam, на цьому місці видно файл, швидкість і скільки лишилось. Можна показувати завантаження під ярликами або зовсім без ярликів. Точний відсоток дає розширення Hmarka для <a href="https://chromewebstore.google.com/detail/apfgmiaanfodddgogkoemahjmlmnfiio" target="_blank" rel="noopener">Chrome, Edge й інших</a> та <a href="https://addons.mozilla.org/uk/firefox/addon/hmarka-download/" target="_blank" rel="noopener">Firefox</a>.</p>
-          </div>
-          <div class="row-img"><img src="screenshots/downloads.png" width="1480" height="771" alt="Смужка завантаження внизу розгорнутого острова" loading="lazy"></div>
-        </article>
-        <article class="cell c-row reveal">
-          <div class="cell-text">
-            <h3><i class="ph ph-hand-grabbing"></i>Перетягніть файл на острів</h3>
-            <p>Острів розкриється з двома місцями: «На полицю», щоб тимчасово перенести файл в інше вікно, і «В ярлики», щоб програма чи папка лишилася на «Головній» назавжди.</p>
-          </div>
-          <div class="row-img"><img src="screenshots/drop-zones.png" width="1480" height="807" alt="Острів під час перетягування ярлика: зони На полицю і В ярлики" loading="lazy"></div>
-        </article>
-        <article class="cell wide c-codes reveal">
-          <div class="cell-text">
-            <h3><i class="ph ph-shield-check"></i>Коди 2FA</h3>
-            <p>Коди двофакторної автентифікації, як у Google Authenticator. Додайте сервіс, виділивши QR-код на екрані, і клік вставить код у поле входу. Ключі зашифровані вашим обліковим записом Windows, а показ кодів можна підтверджувати Windows Hello.</p>
-          </div>
-          <div class="crop"><img src="screenshots/codes.png" width="1480" height="695" alt="Вкладка Коди з шестизначними кодами GitHub, Google, Discord і Binance та кільцями відліку" loading="lazy"></div>
-        </article>
-        <article class="cell c-editor reveal" style="--d:.06s">
-          <div class="cell-text">
-            <h3><i class="ph ph-pencil-simple-line"></i>Редактор скріншотів</h3>
-            <p>Після знімка — кнопка «Редагувати»: олівець, маркер, рамки, стрілки, текст, розмиття й обрізання.</p>
-          </div>
-          <div class="shot-img"><img src="screenshots/editor.png" width="2370" height="1484" alt="Редактор скріншотів з обведеною областю, стрілкою й розмиттям" loading="lazy"></div>
-        </article>
-        <article class="cell c-alert reveal">
-          <div class="cell-text">
-            <h3><i class="ph ph-bell-ringing"></i>Сповіщення в острові</h3>
-            <p>Telegram, пошта й інші програми показують сповіщення в острові, а не в кутку екрана. Можна залишити й звичні сповіщення Windows. Поки ви граєте, острів мовчить, а після гри показує одну картку: що й від кого прийшло.</p>
-          </div>
-          <div class="alert-img">
-            <img src="screenshots/alert-notification.png" width="1480" height="220" alt="Сповіщення з Telegram в острові з кнопками Відкрити та Закрити" loading="lazy">
-            <img src="screenshots/alert-after-game.png" width="1480" height="220" alt="Картка після гри: Telegram 3, Discord 1, Outlook 1, з кнопками Переглянути і Закрити все" loading="lazy">
-          </div>
-        </article>
-        <article class="cell c-pets reveal">
-          <div class="cell-text">
-            <h3><i class="ph ph-paw-print"></i>Улюбленець у пігулці</h3>
-            <p>Одноокий, що бере колір острова, цуценя, хом'як, рудий Подарюка та ще семеро друзів. Стежать за курсором, танцюють під музику й засинають, коли вас немає.</p>
-          </div>
-          <div class="pets">
-            <div class="pill-img"><img src="screenshots/pill-alien.png" width="1480" height="103" alt="Одноокий інопланетянин у пігулці" loading="lazy"></div>
-            <div class="pill-img"><img src="screenshots/pill-character.png" width="1480" height="103" alt="Рудий котик Подарюка в пігулці" loading="lazy"></div>
-            <div class="pill-img"><img src="screenshots/pill-dog.png" width="1480" height="103" alt="Цуценя в пігулці" loading="lazy"></div>
-            <div class="pill-img"><img src="screenshots/pill-hamster.png" width="1480" height="103" alt="Хом'як у пігулці" loading="lazy"></div>
-          </div>
-        </article>
+      </div>
+      <div class="more reveal">
+        <div><h3><i class="ph ph-clipboard-text" aria-hidden="true"></i>Буфер і полиця</h3><p>Історія скопійованого з пошуком, а <kbd>Ctrl+Alt+V</kbd> відкриває її просто біля курсора.</p></div>
+        <div><h3><i class="ph ph-devices" aria-hidden="true"></i>Пристрої поруч</h3><p>Файли й спільний буфер між комп'ютерами з Hmarka в одній мережі.</p></div>
+        <div><h3><i class="ph ph-qr-code" aria-hidden="true"></i>Файли з телефоном</h3><p>Острів показує QR-код, і камера телефона відкриває сторінку для обміну файлами.</p></div>
+        <div><h3><i class="ph ph-bell-ringing" aria-hidden="true"></i>Сповіщення з відповіддю</h3><p>Telegram, пошта й інші програми в острові. На повідомлення в Telegram відповідайте просто з картки.</p></div>
+        <div><h3><i class="ph ph-video-camera" aria-hidden="true"></i>Запис екрана</h3><p>Область чи весь екран зі звуком. Сам острів у відео не потрапляє.</p></div>
+        <div><h3><i class="ph ph-pencil-simple-line" aria-hidden="true"></i>Скріншоти з малюванням</h3><p>Стрілки, рамки, текст і розмиття просто на замороженому екрані.</p></div>
+        <div><h3><i class="ph ph-waveform" aria-hidden="true"></i>Голос у текст і команди</h3><p><kbd>Ctrl+Shift+Space</kbd>, і сказане з'явиться там, де курсор. Утримайте й скажіть «пауза» чи «гучність 30».</p></div>
+        <div><h3><i class="ph ph-magic-wand" aria-hidden="true"></i>Виправити виділене</h3><p><kbd>Ctrl+Alt+W</kbd>: виправити, краще, коротше чи офіційніше, вашим ШІ.</p></div>
+        <div><h3><i class="ph ph-keyboard" aria-hidden="true"></i>Не та розкладка</h3><p>Набрали «ghbdsn», а Hmarka сама напише «привіт» і перемкне розкладку.</p></div>
+        <div><h3><i class="ph ph-headphones" aria-hidden="true"></i>Заряд пристроїв</h3><p>Навушники, мишки й геймпади, зокрема Logitech, Razer, SteelSeries і HyperX на донглах.</p></div>
+        <div><h3><i class="ph ph-wifi-high" aria-hidden="true"></i>Wi-Fi, Bluetooth, яскравість</h3><p>Підключитися до мережі, під'єднати навушники чи змінити яскравість просто з «Головної».</p></div>
+        <div><h3><i class="ph ph-squares-four" aria-hidden="true"></i>Ярлики й завантаження</h3><p>Ваші програми й папки, а поки щось качається: файл, швидкість і скільки лишилось.</p></div>
+        <div><h3><i class="ph ph-game-controller" aria-hidden="true"></i>Острів у грі</h3><p>Над грою тонка смужка з навантаженням CPU і GPU та новими повідомленнями, а після гри одна картка з пропущеним.</p></div>
+        <div><h3><i class="ph ph-timer" aria-hidden="true"></i>Облік часу</h3><p>Скільки годин пішло на роботу чи навчання. Звіт за тиждень і експорт.</p></div>
+        <div><h3><i class="ph ph-note-pencil" aria-hidden="true"></i>Нотатки й нагадування</h3><p>Нотатки з чеклістами й нагадування звичайними словами: «нагадай 2 грудня о 9».</p></div>
+        <div><h3><i class="ph ph-paw-print" aria-hidden="true"></i>Улюбленець у пігулці</h3><p>Хмаринка, котик Подарюка, цуценя, хом'як і ще шестеро. Стежать за курсором і танцюють під музику.</p></div>
       </div>
     </div>
   </section>
@@ -485,10 +551,10 @@
         <h2>Телефон поруч, навіть коли він у кишені</h2>
         <p>Hmarka працює разом із програмою Windows «Зв'язок зі смартфоном» для Android та iPhone.</p>
         <ul class="phone-list">
-          <li><i class="ph ph-phone-incoming"></i><span><strong>Дзвінки в острові.</strong> Хто дзвонить, видно одразу. Якщо дзвінки йдуть через Bluetooth, відповідайте кнопкою «Прийняти на ПК».</span></li>
-          <li><i class="ph ph-password"></i><span><strong>Коди з SMS в одну кнопку.</strong> Острів сам знаходить код підтвердження в повідомленні й копіює його.</span></li>
-          <li><i class="ph ph-battery-charging"></i><span><strong>Заряд телефона</strong> угорі острова і коротке повідомлення, коли телефон поставили на зарядку.</span></li>
-          <li><i class="ph ph-app-window"></i><span><strong>Назви застосунків</strong>, а не «Зв'язок зі смартфоном»: Viber, Monobank, Gmail.</span></li>
+          <li><i class="ph ph-phone-incoming" aria-hidden="true"></i><span><strong>Дзвінки в острові.</strong> Хто дзвонить, видно одразу. Якщо дзвінки йдуть через Bluetooth, відповідайте кнопкою «Прийняти на ПК».</span></li>
+          <li><i class="ph ph-password" aria-hidden="true"></i><span><strong>Коди з SMS в одну кнопку.</strong> Острів сам знаходить код підтвердження в повідомленні й копіює його.</span></li>
+          <li><i class="ph ph-battery-charging" aria-hidden="true"></i><span><strong>Заряд телефона</strong> угорі острова і коротке повідомлення, коли телефон поставили на зарядку.</span></li>
+          <li><i class="ph ph-app-window" aria-hidden="true"></i><span><strong>Назви застосунків</strong>, а не «Зв'язок зі смартфоном»: Viber, Monobank, Gmail.</span></li>
         </ul>
       </div>
       <div class="phone-shots">
@@ -502,19 +568,20 @@
     <div class="wrap stack">
       <div class="reveal">
         <h2>Alt+Space, і острів стає рядком команд</h2>
-        <p>Програми, файли, калькулятор і курси валют НБУ. Нагадування й таймери пишіть звичайними словами.</p>
+        <p>Програми, файли, калькулятор, курси валют НБУ й переклад. Нагадування й таймери пишіть звичайними словами.</p>
         <div class="examples">
           <code>нагадай завтра о 9 подзвонити мамі</code>
           <code>таймер 10 хв</code>
           <code>100 usd</code>
           <code>(1250+380)*1,2</code>
-          <code>? як перекласти «дедлайн»</code>
+          <code>пер доброго ранку, як справи?</code>
+          <code>? що таке дедлайн</code>
         </div>
       </div>
       <div class="cmd-grid">
         <figure class="reveal">
           <div class="shot"><img src="screenshots/command-remind.png" width="1480" height="365" alt="Командний рядок розпізнав нагадування на завтра о 9:00" loading="lazy"></div>
-          <figcaption>Нагадування однією фразою українською, англійською чи російською.</figcaption>
+          <figcaption>Нагадування однією фразою українською чи англійською.</figcaption>
         </figure>
         <figure class="reveal" style="--d:.08s">
           <div class="shot"><img src="screenshots/command-currency.png" width="1480" height="457" alt="Конвертація 100 доларів у гривні та інші валюти" loading="lazy"></div>
@@ -536,49 +603,66 @@
     </div>
   </section>
 
-  <section style="padding-bottom: 32px">
+  <section style="padding-top: 0; padding-bottom: 32px">
     <div class="wrap">
       <div class="facts">
         <div class="reveal">
-          <i class="ph ph-lock-simple"></i>
+          <i class="ph ph-lock-simple" aria-hidden="true"></i>
           <h3>Без акаунтів</h3>
           <p>Нотатки, історія й налаштування лишаються на вашому ПК.</p>
         </div>
         <div class="reveal" style="--d:.06s">
-          <i class="ph ph-cursor-click"></i>
+          <i class="ph ph-cursor-click" aria-hidden="true"></i>
           <h3>Не заважає</h3>
           <p>Не забирає фокус і ховається в іграх та повноекранних програмах.</p>
         </div>
         <div class="reveal" style="--d:.12s">
-          <i class="ph ph-monitor"></i>
+          <i class="ph ph-monitor" aria-hidden="true"></i>
           <h3>Кілька моніторів</h3>
           <p>На основному екрані, на обраному або там, де курсор.</p>
         </div>
         <div class="reveal" style="--d:.18s">
-          <i class="ph ph-arrows-clockwise"></i>
+          <i class="ph ph-arrows-clockwise" aria-hidden="true"></i>
           <h3>Оновлюється сам</h3>
           <p>Нова версія завантажується у фоні й ставиться після перезапуску.</p>
         </div>
         <div class="reveal">
-          <i class="ph ph-frame-corners"></i>
+          <i class="ph ph-frame-corners" aria-hidden="true"></i>
           <h3>Будь-який край</h3>
-          <p>Угорі, внизу, ліворуч чи праворуч, зі зсувом від центру й під панеллю завдань.</p>
+          <p>Угорі, внизу чи збоку, окремою пігулкою або смугою вгорі екрана, як під вирізом на Mac.</p>
         </div>
         <div class="reveal" style="--d:.06s">
-          <i class="ph ph-eye-slash"></i>
+          <i class="ph ph-eye-slash" aria-hidden="true"></i>
           <h3>Ховається до потреби</h3>
           <p>Іде за край екрана і повертається, коли затримати курсор біля краю, з потрібною вам затримкою.</p>
         </div>
         <div class="reveal" style="--d:.12s">
-          <i class="ph ph-circle-half"></i>
-          <h3>Світла й темна тема</h3>
-          <p>Колір акценту з Windows або свій. Кольори плеєра беруться з обкладинки.</p>
+          <i class="ph ph-circle-half" aria-hidden="true"></i>
+          <h3>Свій колір</h3>
+          <p>Темний, світлий чи свій колір острова. Кольори плеєра беруться з обкладинки.</p>
         </div>
         <div class="reveal" style="--d:.18s">
-          <i class="ph ph-keyboard"></i>
+          <i class="ph ph-keyboard" aria-hidden="true"></i>
           <h3>Гарячі клавіші</h3>
           <p>Скріншот, запис екрана, текст з екрана, буфер. Кожну клавішу можна змінити.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="reveal faq-intro">
+        <h2>Питання перед встановленням</h2>
+        <p style="margin-top:16px">Не знайшли відповіді? <a href="https://t.me/hmarka_app" target="_blank" rel="noopener">Напишіть у Telegram-канал</a>.</p>
+      </div>
+      <div class="faq-list reveal" style="--d:.06s">
+        <details><summary>Hmarka справді безкоштовна?</summary><p>Так. Без реклами, підписок і акаунтів. Розробку можна підтримати внеском у банку monobank, але всі можливості доступні й без цього.</p></details>
+        <details><summary>На яких версіях Windows працює?</summary><p>Windows 11 і Windows 10 версії 2004 і новіших. Якщо на ПК немає .NET 8, інсталятор докачає його сам.</p></details>
+        <details><summary>Чому Windows пише «Windows захистив ваш ПК»?</summary><p>Так Windows реагує на нові програми без платного сертифіката. Натисніть «Докладніше», потім «Виконати все одно». Або встановіть Hmarka з Microsoft Store: там попередження немає, а оновлення приходять через Store.</p></details>
+        <details><summary>Які дані Hmarka збирає?</summary><p>Жодних: немає облікових записів, аналітики чи реклами. Нотатки, буфер, коди 2FA й налаштування зберігаються лише на вашому ПК. В інтернет іде тільки потрібне для увімкнених функцій, наприклад місто для погоди. Докладно в <a href="privacy.html">політиці конфіденційності</a>.</p></details>
+        <details><summary>Чи заважатиме острів в іграх?</summary><p>Ні. Він не забирає фокус і ховається в іграх та повноекранних програмах, а сповіщення, що прийшли під час гри, показує однією карткою після неї.</p></details>
+        <details><summary>Чи працює з iPhone?</summary><p>Так. Дзвінки, коди з SMS і заряд телефона Hmarka бере з програми Windows «Зв'язок зі смартфоном», яка підтримує Android та iPhone.</p></details>
       </div>
     </div>
   </section>
@@ -597,7 +681,7 @@
             <img src="support-qr.svg" width="200" height="200" alt="QR-код банки monobank для підтримки Hmarka">
           </a>
           <a class="btn btn-primary" href="https://send.monobank.ua/jar/22xHhqfHM4" target="_blank" rel="noopener">
-            <i class="ph ph-heart"></i>Підтримати проєкт
+            <i class="ph ph-heart" aria-hidden="true"></i>Підтримати проєкт
           </a>
         </div>
       </div>
@@ -612,22 +696,22 @@
           <p>Безкоштовно. Для Windows 10 (версія 2004 і новіші) та Windows 11.</p>
           <div class="dl-buttons">
             <a class="btn btn-primary" id="dl" href="https://github.com/PixelRedFox/hmarka-releases/releases/latest/download/Hmarka-x64-Setup.exe">
-              <i class="ph ph-windows-logo"></i>Завантажити для Windows
+              <i class="ph ph-windows-logo" aria-hidden="true"></i>Завантажити для Windows
             </a>
             <a class="btn btn-ghost" href="https://apps.microsoft.com/detail/9MZSV13VHV3V" target="_blank" rel="noopener">
-              <i class="ph ph-storefront"></i>Microsoft Store
+              <i class="ph ph-storefront" aria-hidden="true"></i>Microsoft Store
             </a>
           </div>
           <div class="dl-meta" id="dl-meta" aria-live="polite"></div>
           <div class="dl-mirror">Не завантажується? <a href="https://updates.hmarka.app/Hmarka-x64-Setup.exe">Запасне посилання</a></div>
           <div class="dl-ext">
             <span>Новини й оновлення:</span>
-            <a class="btn btn-ghost" href="https://t.me/hmarka_app" target="_blank" rel="noopener"><i class="ph ph-telegram-logo"></i>Telegram-канал</a>
+            <a class="btn btn-ghost" href="https://t.me/hmarka_app" target="_blank" rel="noopener"><i class="ph ph-telegram-logo" aria-hidden="true"></i>Telegram-канал</a>
           </div>
           <div class="dl-ext">
             <span>Розширення для точного відсотка завантажень:</span>
-            <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/apfgmiaanfodddgogkoemahjmlmnfiio" target="_blank" rel="noopener"><i class="ph ph-google-chrome-logo"></i>Chrome, Edge</a>
-            <a class="btn btn-ghost" href="https://addons.mozilla.org/uk/firefox/addon/hmarka-download/" target="_blank" rel="noopener"><i class="ph ph-browser"></i>Firefox</a>
+            <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/apfgmiaanfodddgogkoemahjmlmnfiio" target="_blank" rel="noopener"><i class="ph ph-google-chrome-logo" aria-hidden="true"></i>Chrome, Edge</a>
+            <a class="btn btn-ghost" href="https://addons.mozilla.org/uk/firefox/addon/hmarka-download/" target="_blank" rel="noopener"><i class="ph ph-browser" aria-hidden="true"></i>Firefox</a>
           </div>
         </div>
         <ol class="steps">
@@ -665,6 +749,36 @@
     items.forEach(el => io.observe(el));
   })();
 
+  // the island in the hero changes what it shows, the way the real one does (made-up data)
+  (() => {
+    const pill = document.getElementById('live-pill'), inner = document.getElementById('lp-inner');
+    if (!pill || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const states = [
+      inner.innerHTML,
+      '<i class="ph ph-timer"></i>09:58 <small>Таймер</small>',
+      '<i class="ph ph-calendar-blank"></i>Планування <small>за 5 хв</small>',
+      '<i class="ph ph-phone-incoming"></i>Олена <small>дзвонить</small>',
+      '<i class="ph ph-cloud-sun"></i>+18° <small>Сонячно до вечора</small>',
+    ];
+    let i = 0, shown = 0, paused = false, visible = true;
+    pill.style.width = pill.offsetWidth + 'px';
+    const timer = setInterval(() => {
+      if (paused || !visible || document.hidden) return;
+      if (++shown > states.length * 2) return clearInterval(timer);   // two rounds, then it rests on the music
+      i = (i + 1) % states.length;
+      inner.classList.add('swap');
+      setTimeout(() => {
+        inner.innerHTML = states[i];
+        const cs = getComputedStyle(pill);
+        pill.style.width = (inner.scrollWidth + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) + 'px';
+        inner.classList.remove('swap');
+      }, 180);
+    }, 2600);
+    pill.addEventListener('pointerenter', () => paused = true);
+    pill.addEventListener('pointerleave', () => paused = false);
+    new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(pill);
+  })();
+
   // latest version, installer size and how many times Hmarka was downloaded, from GitHub (the button works without this too)
   (async () => {
     const meta = document.getElementById('dl-meta');
@@ -681,6 +795,11 @@
       meta.textContent = `Версія ${rel.tag_name.replace(/^v/, '')}, ${date}` + (setup ? `, ${(setup.size / 1048576).toFixed(1).replace('.', ',')} МБ` : '')
         + (downloads > 0 ? ` · завантажено ${downloads.toLocaleString('uk-UA')} ${times(downloads)}` : '');
       if (setup) document.getElementById('dl').href = setup.browser_download_url;
+      if (downloads > 0) {
+        const hc = document.getElementById('hero-count');
+        hc.lastElementChild.textContent = `Завантажено ${downloads.toLocaleString('uk-UA')} ${times(downloads)}`;
+        hc.hidden = false;
+      }
     } catch {
       meta.textContent = 'Остання версія з GitHub';
     }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>TikTok · Hmarka</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root { --bg: #0c0c0e; --surface: #141417; --line: rgb(255 255 255 / .08); --text: #f3f1ec; --text-2: #b4b2ad; --accent: #ffb35c; color-scheme: dark; }
+  @media (prefers-color-scheme: light) { :root { --bg: #f4f3f1; --surface: #fff; --line: rgb(20 20 24 / .1); --text: #141417; --text-2: #4b4a47; --accent: #c46f0f; color-scheme: light; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 24px; }
+  h1 { font-size: 30px; font-weight: 650; margin: 0 0 12px; letter-spacing: -0.02em; }
+  p { color: var(--text-2); margin: 0 0 14px; }
+  .code { display: flex; gap: 10px; margin: 20px 0; }
+  .code input { flex: 1; min-width: 0; font: 15px "Cascadia Code", Consolas, monospace; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  .code button { font: inherit; font-weight: 600; padding: 0 18px; border-radius: 12px; border: 0; background: var(--accent); color: #141417; cursor: pointer; }
+  .error { color: #ff6b6b; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">TikTok</h1>
+  <div id="ok" hidden>
+    <p>Скопіюйте код і вставте його у вікно скрипта <code>build/tiktok-auth.ps1</code> на своєму комп'ютері. Код одноразовий і діє кілька хвилин.</p>
+    <p lang="en">Copy this code into the authorization script on your computer. It works once, for a few minutes.</p>
+    <div class="code"><input id="code" readonly aria-label="Code"><button id="copy" type="button">Копіювати</button></div>
+    <p>Перевірочне слово (state): <code id="state"></code></p>
+  </div>
+  <p id="err" class="error" hidden></p>
+  <p>Ця сторінка нічого не надсилає й не зберігає: код видно лише вам. <a href="./" style="color:var(--accent)">hmarka.app</a></p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get('code');
+  if (code) {
+    document.getElementById('title').textContent = 'Код авторизації TikTok';
+    document.getElementById('ok').hidden = false;
+    document.getElementById('code').value = code;
+    document.getElementById('state').textContent = q.get('state') || '—';
+    document.getElementById('copy').onclick = async () => {
+      const input = document.getElementById('code');
+      try { await navigator.clipboard.writeText(input.value); } catch { input.select(); document.execCommand('copy'); }
+      document.getElementById('copy').textContent = 'Скопійовано';
+    };
+  } else {
+    const e = document.getElementById('err');
+    e.hidden = false;
+    e.textContent = q.get('error')
+      ? 'TikTok не дав дозволу: ' + q.get('error') + (q.get('error_description') ? ' — ' + q.get('error_description') : '')
+      : 'Тут немає коду авторизації. Запустіть build/tiktok-auth.ps1, і він відкриє TikTok.';
+  }
+  // the code shouldn't stay in the address bar or the history
+  history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>

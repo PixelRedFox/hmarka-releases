@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Умови використання · Hmarka</title>
+<meta name="description" content="Умови використання програми Hmarka для Windows, розширення для браузера та інтеграції з TikTok.">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root {
+    --bg: #0c0c0e;
+    --surface: #141417;
+    --line: rgb(255 255 255 / .08);
+    --text: #f3f1ec;
+    --text-2: #b4b2ad;
+    --text-3: #85837f;
+    --accent: #ffb35c;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f3f1;
+      --surface: #ffffff;
+      --line: rgb(20 20 24 / .1);
+      --text: #141417;
+      --text-2: #4b4a47;
+      --text-3: #6f6d69;
+      --accent: #c46f0f;
+      color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 19px; text-decoration: none; color: inherit; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  main { padding: 64px 0 80px; }
+  h1, h2 {
+    font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance;
+  }
+  h1 { font-size: clamp(34px, 5vw, 46px); margin: 0 0 12px; }
+  h2 { font-size: 24px; margin: 48px 0 12px; }
+  h3 { font-size: 18px; font-weight: 650; margin: 28px 0 8px; }
+  p, li { color: var(--text-2); text-wrap: pretty; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--text); font-weight: 600; }
+  a { color: var(--accent); }
+  code { font-family: "Cascadia Code", Consolas, monospace; font-size: .9em; }
+  .updated { color: var(--text-3); font-size: 15px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 20px 24px; margin: 28px 0 0;
+  }
+  .card p:last-child { margin: 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--text-3); font-size: 14.5px; }
+  footer a { color: inherit; }
+  @media (max-width: 520px) { .wrap { padding: 0 16px; } main { padding: 40px 0 56px; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap"><a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">Hmarka</a></nav>
+</header>
+
+<main class="wrap">
+  <h1>Умови використання</h1>
+  <p class="updated">Оновлено 11 грудня 2026 року</p>
+
+  <div class="card">
+    <p><strong>Коротко:</strong> Hmarka — безкоштовна програма для Windows. Користуйтеся нею як завгодно на своїх комп'ютерах; її надано «як є», без гарантій.</p>
+  </div>
+
+  <h2>Програма й розширення</h2>
+  <ul>
+    <li>Hmarka (програма для Windows і розширення «Hmarka: завантаження в острові» для браузера) безкоштовна, без реклами, облікових записів і платних функцій.</li>
+    <li>Її можна встановлювати на будь-яку кількість комп'ютерів для особистих і робочих потреб. Не продавайте її і не поширюйте змінені копії під назвою Hmarka.</li>
+    <li>Програму надано «як є». Автор старається, щоб вона працювала добре, але не гарантує, що вона підійде для будь-якої мети чи працюватиме без помилок, і не відповідає за втрату даних чи інші збитки від її використання — в межах, дозволених законом.</li>
+    <li>Функції, що звертаються до сторонніх сервісів (погода, тривоги, ШІ з вашим ключем тощо), працюють за правилами цих сервісів. Що саме й куди надсилається, описано в <a href="privacy.html">політиці конфіденційності</a>.</li>
+  </ul>
+
+  <h2>Hmarka в TikTok</h2>
+  <p>Додаток «Hmarka» в TikTok for Developers — це внутрішній інструмент автора, яким він публікує власні відео про програму Hmarka в акаунт Hmarka в TikTok. Він працює лише з цим одним акаунтом, з дозволу його власника: надсилає відео в чернетки (inbox) або публікує їх. Він не має доступу до акаунтів, відео чи даних інших людей і не збирає їх. Токен доступу зберігається тільки на комп'ютері автора, зашифрований засобами Windows.</p>
+
+  <h2 lang="en">In English</h2>
+  <div lang="en">
+    <p><strong>Hmarka</strong> is free software for Windows (with a browser extension). You may use it on any number of computers, for personal or work use. Don't sell it or distribute modified copies under the Hmarka name. It is provided "as is", without warranty of any kind; to the extent the law allows, the author isn't liable for data loss or other damage from its use. Features that use third-party services follow those services' terms; what is sent where is described in the <a href="privacy.html">privacy policy</a>.</p>
+    <p><strong>The "Hmarka" TikTok app</strong> is the author's internal tool for uploading the author's own videos about Hmarka to the Hmarka TikTok account — to its drafts (inbox) or as posts — with the account owner's consent. It works with that single account only, doesn't access or collect other people's accounts, videos or data, and keeps its access token only on the author's computer, encrypted by Windows.</p>
+  </div>
+
+  <h2>Контакти</h2>
+  <p><a href="mailto:ruslanstepenko@gmail.com?subject=Hmarka%20terms">ruslanstepenko@gmail.com</a></p>
+</main>
+<footer>
+  <div class="wrap">© 2026 Hmarka · <a href="./">Головна</a> · <a href="privacy.html">Конфіденційність</a></div>
+</footer>
+</body>
+</html>
